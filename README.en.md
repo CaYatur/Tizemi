@@ -6,7 +6,7 @@
 
 Çağan Turgut's original 3D stage character. A vocalist in her twenties: hair that fades from black to red, a headset microphone, a cropped jacket, and one long and one short sock.
 
-**[Try her in the browser](https://cayatur.github.io/Tizemi/?en)** · [On stage in Encore](https://github.com/CaYatur/CaYaGame-Encore)
+**[Try her in the browser](https://cayatur.github.io/Tizemi/?en)** · [On stage in Encore](https://github.com/CaYatur/CaYaGame-Encore) · [Her stage partner, Kovaru](https://github.com/CaYatur/Kovaru)
 
 ## What the model contains
 
