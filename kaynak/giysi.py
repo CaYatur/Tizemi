@@ -23,9 +23,9 @@ for q in (1, -1): icserit('ic_pat', 'siyah', [[q * .0058, 1.308], [q * .0058, 1.
 icserit('ic_fermuar', 'metal', [[0, 1.308], [0, 1.250], [0, 1.198]], .0024, .0016)
 y_ = icy(0, 1.226, .0045); box('ic_cekec', 'metal', (0, y_, 1.232), (.0046, .0016, .0050), None, 'chest'); box('ic_cekec', 'kirmizi', (0, y_ - .0006, 1.217), (.0030, .0012, .0105), None, 'chest')
 # şort
-body('sort', 'siyah', rings(.79, .99, 10, lambda t: (.0065, .0065, .0065)), n=36, seg=72, bones=['hips', 'upperLegL', 'upperLegR'], pw=3)
+body('sort', 'sort', rings(.79, .99, 10, lambda t: (.0065, .0065, .0065)), n=36, seg=72, bones=['hips', 'upperLegL', 'upperLegR'], pw=3)
 for s, q in (('L', 1), ('R', -1)):
-    P = [[q * x, y, z, a + .0045, b + .0045] for x, y, z, a, b in LEG[:3]]; P[-1][2] = .705; tube('sortbacak', 'siyah', P, n=20, seg=36, bones=['hips', 'upperLeg' + s], caps=(False, False), pw=6)
+    P = [[q * x, y, z, a + .0045, b + .0045] for x, y, z, a, b in LEG[:3]]; P[-1][2] = .705; tube('sortbacak', 'sort', P, n=20, seg=36, bones=['hips', 'upperLeg' + s], caps=(False, False), pw=6)
 # pilili asimetrik etek: solu uzun. Etek kemikleri 8 yönde ikişer
 SKN = 8; Z0, Z1 = .992, .745
 def hem(A): return .010 + 0 * A
@@ -40,6 +40,12 @@ for i in range(n):
     s = i/(n-1); fr = (A / (2*PI) * NP) % 1; saw = np.interp(fr, [0, .07, .11, .36, .86, 1], [-.60, .46, .52, .34, -.42, -.60]); amp = .0150 * smooth(s, .02, .55); r = 1 + 0*A; z = Z0 - s * (Z0 - Z1 + hem(A)); x = np.sin(A) * (R[i, 1] + saw * amp); y = .006 - np.cos(A) * (np.where(np.cos(A) > 0, R[i, 2], R[i, 3]) + saw * amp); vs.append(np.stack([x, y, z], 1))
 rowm = ['kirmizi' if 21 <= i <= 22 else 'siyah' for i in range(n - 1) for j in range(sg)]
 Part('etek', 'siyah', np.concatenate(vs), grid(n, sg, True, flip=True), None, skw, mats=rowm)
+# eteğin altında kalan şort ve bacak, pilelerin iç yüzünden dışarı taşamaz
+for p_ in PARTS:
+    pay = {'sort': .0050, 'sortbacak': .0050, 'bacak': .0095}.get(p_.name)
+    if pay is None: continue
+    v = p_.v; s_ = (Z0 - v[:, 2]) / (Z0 - Z1 + .010); u_ = np.linspace(0, 1, n); on = s_ <= 1.0; y_ = v[:, 1] - .006; ic = .0150 * smooth(s_, .02, .55) * .60 + pay
+    a_ = np.interp(s_, u_, R[:, 1]) - ic; b_ = np.where(y_ < 0, np.interp(s_, u_, R[:, 2]), np.interp(s_, u_, R[:, 3])) - ic; k_ = np.sqrt((v[:, 0] / a_) ** 2 + (y_ / b_) ** 2); k_ = np.where(on & (k_ > 1), 1 / np.maximum(k_, 1e-6), 1); v[:, 0] *= k_; v[:, 1] = .006 + y_ * k_
 body('kemer', 'beyaz', [[.968, 0.1215, 0.0895, 0.0895, .006, 2.1], [.973, 0.1240, 0.0915, 0.0915, .006, 2.1], [.992, 0.1225, 0.0900, 0.0900, .006, 2.1], [.997, 0.1185, 0.0860, 0.0860, .006, 2.1]], n=10, seg=72, bones=['hips'])
 def rot(ax, a): ax = unit(V(*ax)); K = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]]); return np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K
 sl = np.array([[1, 0, .32], [0, 1, 0], [0, 0, 1]])
@@ -94,7 +100,7 @@ def band(s, q, z0, z1, mat, off):
     z = np.array([p[2] for p in LEG])[::-1]; X = np.array(LEG)[::-1]; Q = spline(X, np.linspace(z0, z1, 4), z); return tube('lastik', mat, [[q * x, y, zz, a + off, b + off] for x, y, zz, a, b in Q], n=5, seg=36, bones=['upperLeg' + s, 'lowerLeg' + s], caps=(False, False), pw=7)
 sock('L', 1, .640, 'siyah', .0028); band('L', 1, .618, .643, 'siyah', .0052); band('L', 1, .626, .634, 'kirmizi', .0060); sock('R', -1, .392, 'beyaz', .0028); band('R', -1, .370, .396, 'beyaz', .0052); band('R', -1, .379, .387, 'kirmizi', .0060)
 # sağ bacakta kayış
-band('R', -1, .605, .619, 'siyah', .0022); box('kayistoka', 'metal', (-.1418, -.004, .612), (.002, .008, .009), None, ['upperLegR'])
+band('R', -1, .605, .619, 'siyah', .0022); box('kayistoka', 'metal', (-.1448, -.004, .612), (.002, .008, .009), None, ['upperLegR'])
 # botlar: tabandan konca tek yüzey. z kesitleri: [z, ön uç, arka uç, yarı genişlik]
 BT_ = [[.006, .158, .0590, .0400], [.018, .1645, .0630, .0435], [.030, .1640, .0650, .0445], [.042, .1570, .0655, .0435], [.053, .1420, .0650, .0415], [.061, .1220, .0640, .0400], [.070, .0980, .0625, .0388], [.082, .0735, .0605, .0378], [.098, .0545, .0580, .0370], [.120, .0415, .0565, .0368], [.150, .0355, .0575, .0390], [.190, .0365, .0625, .0450], [.235, .0415, .0690, .0515], [.268, .0445, .0715, .0545], [.284, .0450, .0720, .0550]]
 BZ = [r[0] for r in BT_]; BS = spline(BT_, 400, BZ); toe = lambda y: .013 * smooth(-y, .07, .175) ** 1.5

@@ -16,7 +16,7 @@ def yuzton(v):
     p_ = .85 * g(x, .0012, .0026) * arda(.066, .098, .008) + .95 * g(x, .0014, .0034) * g(z, .0620, .0034) + .60 * g(ax, .0420, .0125) * g(z, .0640, .0085) + .60 * g(ax, 0, .0120) * g(z, .0095, .0060) + .40 * g(ax, 0, .0110) * g(z, .0275, .0028)
     return .5 + .5 * np.clip(p_ - s_, -1, 1) * on
 # --- Blender'a kur, iskelete bağla, dışa aktar
-COL = {'ten': '#f7cfb9', 'goz': '#ffffff', 'agiz': '#ffffff', 'hair': '#ffffff', 'siyah': '#1b1a20', 'orgu': '#24222b', 'beyaz': '#f1ede8', 'kirmizi': '#d92332', 'metal': '#c9ccd4', 'isik': '#ff5a45', 'cam': '#ff8a70'}
+COL = {'ten': '#f7cfb9', 'goz': '#ffffff', 'agiz': '#ffffff', 'hair': '#ffffff', 'siyah': '#1b1a20', 'sort': '#1b1a20', 'orgu': '#24222b', 'beyaz': '#f1ede8', 'kirmizi': '#d92332', 'metal': '#c9ccd4', 'isik': '#ff5a45', 'cam': '#ff8a70'}
 def lin(h): c = [int(h[i:i+2], 16) / 255 for i in (1, 3, 5)]; return [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c] + [1]
 MATS = {}
 for k, h in COL.items():
