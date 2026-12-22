@@ -21,6 +21,7 @@
 ## Dosyalar
 
 - `model/tizemi.glb`: Blender, Unity, Godot, Unreal gibi programlar için. Dokuları içinde.
+- `model/tizemi-dokulu.glb`: kumaş örgüsü, dikişler ve yüz tonu resme işlenmiş sürüm (4096 renk ve kabartma dokusu). Blender ve Unity'de sayfadakine en yakın görünüm. `tizemi-dokulu-ekli.glb` aksesuarları da taşır.
 - `model/tizemi-ekli.glb`: aynı modelin yanında vizör, kedi kulakları ve kurdele. Üçü de açık gelir, istemediğini gizle.
 - `model/tizemi-hafif.glb`: aksesuarlı model, daha az üçgen.
 - `model/tizemi.blend`: Blender 5.1 kaynağı.
@@ -56,9 +57,13 @@ cd kaynak
 blender -b -P yap.py
 blender -b -P temizle.py -- ../model/tizemi.blend
 node kucult.mjs ../model/tizemi-ekli.glb ../oyun/tizemi.glb
+node kucult.mjs ../model/tizemi-hafif.glb ../oyun/tizemi-hafif.glb
+blender -b -P dokulu.py -- ham.glb
+node doku.cjs <puppeteer-core yolu> ham.glb
+node renksiz.mjs ../model/tizemi.glb ../model/tizemi-ekli.glb ../model/tizemi-hafif.glb
 ```
 
-Yüz ve saç resimleri `ciz.cjs` ile çizilir (puppeteer-core ve Chrome ister).
+Yüz ve saç resimleri `ciz.cjs`, kumaş resimleri `doku.cjs` ile üretilir (puppeteer-core, three ve Chrome ister).
 
 ## Lisans
 

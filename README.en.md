@@ -21,6 +21,7 @@
 ## Files
 
 - `model/tizemi.glb`: for Blender, Unity, Godot, Unreal and similar. Textures included.
+- `model/tizemi-dokulu.glb`: fabric weave, stitching and face tones baked into textures (4096 colour and relief maps). The closest match to the page in Blender and Unity. `tizemi-dokulu-ekli.glb` also carries the accessories.
 - `model/tizemi-ekli.glb`: the same model plus visor, cat ears and ribbon. All three are visible at first, hide what you do not need.
 - `model/tizemi-hafif.glb`: the model with accessories and fewer triangles.
 - `model/tizemi.blend`: Blender 5.1 source.
@@ -56,9 +57,13 @@ cd kaynak
 blender -b -P yap.py
 blender -b -P temizle.py -- ../model/tizemi.blend
 node kucult.mjs ../model/tizemi-ekli.glb ../oyun/tizemi.glb
+node kucult.mjs ../model/tizemi-hafif.glb ../oyun/tizemi-hafif.glb
+blender -b -P dokulu.py -- ham.glb
+node doku.cjs <puppeteer-core path> ham.glb
+node renksiz.mjs ../model/tizemi.glb ../model/tizemi-ekli.glb ../model/tizemi-hafif.glb
 ```
 
-The face and hair images are drawn by `ciz.cjs` (needs puppeteer-core and Chrome).
+The face and hair images are drawn by `ciz.cjs`, the fabric images are baked by `doku.cjs` (needs puppeteer-core, three and Chrome).
 
 ## License
 
