@@ -2,7 +2,7 @@
 
 © 2026 Çağan Turgut
 
-`model/`, `oyun/`, `cizim/`, `gorsel/` klasörleri **Creative Commons Atıf 4.0 Uluslararası (CC BY 4.0)** ile lisanslanmıştır: https://creativecommons.org/licenses/by/4.0/deed.tr
+`model/`, `oyun/`, `cizim/`, `gorsel/`, `2d/` klasörleri **Creative Commons Atıf 4.0 Uluslararası (CC BY 4.0)** ile lisanslanmıştır: https://creativecommons.org/licenses/by/4.0/deed.tr
 
 Kullanabilir, değiştirebilir, ticari işlerde de yer verebilirsin. Tek koşul, kaynağı belirtmen ve değişiklik yaptıysan bunu söylemen. Önerilen satır:
 
@@ -12,7 +12,7 @@ Rica (lisans koşulu değildir): Tizemi yetişkin bir sahne sanatçısıdır. On
 
 ---
 
-The `model/`, `oyun/`, `cizim/` and `gorsel/` folders are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
+The `model/`, `oyun/`, `cizim/`, `gorsel/` and `2d/` folders are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
 
 You may use and change them, also commercially. The only condition is that you credit the source and say if you made changes. Use the line above.
 
