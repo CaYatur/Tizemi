@@ -69,7 +69,7 @@ for p in PARTS:
             for l, c in zip(f.loop_indices, u): ul.data[l].uv = c
     else: me.uv_layers.new(name='UVMap')
     if True: TN = yuzton(p.v) if p.name == 'bas' else np.full(len(p.v), .5); ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); [setattr(ca.data[i], 'color', (g_, g_, g_, TN[i])) for i, g_ in enumerate(1 - .25 * smooth(p.v[:, 2], 1.325, 1.345) if p.name == 'boyun' else yuzgolge(p.v) if p.name == 'bas' else np.ones(len(p.v)))]
-    if p.name.startswith(('bas', 'lastik', 'mans', 'kapak', 'halka', 'yastik', 'etek', 'kolluk', 'kulaklikbant', 'corap', 'bacak', 'tirnak', 'eldiven', 'kolcep', 'ic_')): at_ = me.attributes.new('koru', 'FLOAT', 'POINT'); at_.data.foreach_set('value', np.ones(len(me.vertices), 'f'))
+    if p.name.startswith(('bas', 'lastik', 'mans', 'kapak', 'halka', 'yastik', 'etek', 'kolluk', 'kulaklikbant', 'corap', 'bacak', 'tirnak', 'eldiven', 'ic_')): at_ = me.attributes.new('koru', 'FLOAT', 'POINT'); at_.data.foreach_set('value', np.ones(len(me.vertices), 'f'))
     W = weights(p); bind(o, W)
     if p.k.get('solid'):
         if p.k.get('inner'): me.materials.append(MATS[p.k['inner']])

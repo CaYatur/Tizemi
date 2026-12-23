@@ -64,13 +64,6 @@ jacket('montbel', 'siyah', .990 + .012, 1.034, .0022, g0 - .01, 2*PI - g0 + .01,
 for a in (g0, 2*PI - g0): jacket('fermuar', 'metal', 1.030, 1.298, .0015, a - .014, a + .014, 40, 4, solid=.003)
 jacket('omuz', 'siyah', 1.2030, 1.300, 0, g0, 2*PI - g0, 26, 110, solid=.005, inner='kirmizi'); jacket('omuzserit', 'kirmizi', 1.1975, 1.2065, .0016, g0 + .05, 2*PI - g0 - .05, 4, 110)
 body('montyaka', 'siyah', [[1.292, .066, .052, .061, .013, 2.05], [1.312, .069, .060, .064, .014, 2.05], [1.338, .077, .070, .073, .016, 2.05]], n=14, seg=80, a0=.52, a1=2*PI - .52, bones=['chest', 'neck'], solid=.006, inner='kirmizi', pw=2)
-# sırtta eğik ses çubukları
-for i, h in enumerate((.020, .038, .058, .034, .048, .024)):
-    x = (i - 2.5) * .0165; zc = 1.112; v = []; 
-    for zz in np.linspace(-h, h, 8):
-        r = spline(JR, [zc + zz], JT)[0]
-        for dx in (-.0052, .0052): X = x + dx + zz * .32; v.append([X, r[4] + (r[3] + .0016) * (1 - min(.98, abs(X) / r[1]) ** r[5]) ** (1 / r[5]), zc + zz])
-    Part('cubuk', 'kirmizi' if i != 2 else 'siyah', np.array(v), grid(8, 2, False, flip=True), None, jw)
 # kol: bol, bilekte lastik
 for s, q in (('L', 1), ('R', -1)):
     f = (lambda P: P) if q > 0 else MIR; B = ['upperArm' + s, 'lowerArm' + s]; at = lambda u: SH + d * u if u < .232 else EL + unit(WR - EL) * (u - .232); aw = lambda v, s=s, q=q: (lambda u, c: {'shoulder' + s: c * .45, 'chest': c * .15, 'upperArm' + s: (1 - smooth(u, .175, .275)) * (1 - c * .6), 'lowerArm' + s: smooth(u, .175, .275) * (1 - c * .6)})(((v * V(q, 1, 1) - SH) @ unit(WR - SH)) / np.linalg.norm(WR - SH) * .444, 1 - smooth(((v * V(q, 1, 1) - SH) @ d), -.01, .07))
@@ -81,15 +74,6 @@ for s, q in (('L', 1), ('R', -1)):
     wr = .0034 * np.sin(u * 88 + .9 * np.cos(an)) * dirsek + .0017 * np.cos(9 * an + 1.3 * np.sin(2 * an)) * buz + .0016 * np.sin(u * 34 + 1.4 * np.sin(an)) * egik; t.v = c + D + Dn * wr[:, None]
     cu = (spline([p[:3] for p in f(P)], NR) * V(q, 1, 1) - SH) @ d; KR = int((cu < .052).sum()); DC = 24 if q > 0 else 0; dc = lambda k: min((k - DC) % NS, (DC - 1 - k) % NS)
     t.mats = ['kirmizi' if KR <= r_ <= KR + 3 else 'siyah' if r_ == KR + 5 or (r_ > KR + 5 and dc(k_) < 2) else 'kirmizi' if r_ > KR + 5 and dc(k_) == 2 else 'beyaz' for r_ in range(NR - 1) for k_ in range(NS)]
-    # kol yüzeyinde yama: a = ön yüzden dışa açı, uz = boyuna konum
-    TV = t.v.reshape(NR, NS, 3); CC = c.reshape(NR, NS, 3); fr = int(np.argmin(TV[NR//2, :, 1])); yon = 1 if (TV[NR//2, (fr + 6) % NS, 0] - TV[NR//2, fr, 0]) * q > 0 else -1
-    def kpt(uz, a, off):
-        r_ = np.clip(uz * (NR - 1), 0, NR - 1.001); k_ = (fr + yon * a / (2*PI) * NS) % NS; i0, j0 = int(r_), int(k_); a_, b_ = r_ - i0, k_ - j0; g_ = lambda X: (X[i0, j0] * (1 - b_) + X[i0, (j0 + 1) % NS] * b_) * (1 - a_) + (X[i0 + 1, j0] * (1 - b_) + X[i0 + 1, (j0 + 1) % NS] * b_) * a_
-        p_ = g_(TV); return p_ + unit(p_ - g_(CC)) * off
-    def kyama(name, mat, u0, u1, a0, a1, off, n=7, eg=0., **k):
-        vs = [kpt(uz, a + eg * (uz - (u0 + u1) / 2), off) for uz in np.linspace(u0, u1, n) for a in np.linspace(a0, a1, n)]; return out(name, mat, vs, grid(n, n, False), kpt((u0 + u1) / 2, (a0 + a1) / 2, 1) - kpt((u0 + u1) / 2, (a0 + a1) / 2, 0), aw, **k)
-    if q > 0:  # solda fermuarlı kalem cebi
-        kyama('kolcep', 'siyah', .435, .535, .12, .86, .0066, n=9, solid=.0050); kyama('kolcep', 'metal', .452, .461, .18, .80, .0078, solid=.0012); kyama('kolcep', 'kirmizi', .461, .490, .20, .30, .0086, n=4, solid=.0014)
     tube('manset', 'siyah', f([[*at(u), a, a * 1.06] for u, a in ((.394, .0325), (.400, .0345), (.414, .0325), (.430, .0275), (.434, .0235))]), n=16, seg=36, up=(0, -1, 0), bones=['lowerArm' + s], caps=(False, False)); tube('manserit', 'kirmizi', f([[*at(u), a, a * 1.06] for u, a in ((.411, .0338), (.4175, .0325))]), n=3, seg=36, up=(0, -1, 0), bones=['lowerArm' + s], caps=(False, False))
 # bileklik solda
 tube('bileklik', 'kirmizi', [[*(WR - HD * .004), .0246, .0212], [*(WR + HD * .002), .0264, .0230], [*(WR + HD * .008), .0268, .0230], [*(WR + HD * .012), .0262, .0220]], n=8, seg=28, up=tuple(inw), bones=['handL'], caps=(False, False))
@@ -146,7 +130,6 @@ def disc(name, mat, x0, x1, r, q, cy=.012, cz=CH + .088, prof=None, seg=40):
     pr = prof or [(0, .80), (.12, .95), (.5, 1), (.88, .95), (1, .82)]; return tube(name, mat, [[q * (x0 + (x1 - x0) * u), cy, cz, r * k, r * k * 1.12] for u, k in pr], n=16, seg=seg, up=(0, 0, 1), e=2.4, bones='head')
 for q in (1, -1):
     disc('yastik', 'siyah', .090, .122, .040, q); disc('kapak', 'beyaz', .119, .141, .037, q); disc('halka', 'kirmizi', .1365, .1435, .0300, q); disc('kapakic', 'siyah', .1375, .1450, .0258, q)
-    for k in (-1, 0, 1): h = (.007, .0125, .0085)[k + 1]; box('isik', 'isik', (q * .1455, .012 + k * .0098, CH + .088), (.0012, .0029, h * 1.1), np.array([[1, 0, 0], [0, 1, -.30], [0, 0, 1]]), 'head')
 tube('mikrofonkol', 'siyah', [[.128, -.014, CH + .062, .0028, .0028], [.118, -.050, CH + .034, .0026, .0026], [.080, -.086, CH + .016, .0024, .0024], [.052, -.106, CH + .017, .0024, .0024]], n=24, seg=10, bones='head'); tube('mikrofon', 'siyah', [[.056, -.105, CH + .017, .0045, .0045], [.050, -.1075, CH + .0175, .0070, .0070], [.042, -.110, CH + .018, .0070, .0070], [.037, -.111, CH + .018, .0040, .0040]], n=12, seg=16, bones='head')
 
 # --- tarza göre açılan aksesuarlar (adları ek_ ile başlar)
