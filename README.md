@@ -4,7 +4,7 @@
 
 ![Tizemi, beş tarzıyla](gorsel/kapak.webp)
 
-Çağan Turgut'un özgün 3D sahne karakteri. Yirmili yaşlarında bir solist: siyahtan kırmızıya dönen saçlar, kulaklık mikrofon, kısa bir ceket ve biri uzun biri kısa çoraplar.
+Yirmili yaşlarında bir solist: siyahtan kırmızıya dönen saçlar, kulaklık mikrofon, kısa bir ceket ve biri uzun biri kısa çoraplar.
 
 **[Tarayıcıda dene](https://cayatur.github.io/Tizemi/)** · [Encore'da sahnede](https://github.com/CaYatur/CaYaGame-Encore) · [Sahne arkadaşı Kovaru](https://github.com/CaYatur/Kovaru)
 
