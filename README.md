@@ -78,7 +78,7 @@ node cek.cjs <puppeteer-core yolu>
 python murekkep.py
 ```
 
-Duruşlar ve chibi ölçüleri `pozlar.js` içinde. Python tarafı numpy, scipy ve Pillow ister. Görseller animasyonlu değildir, her PNG tek karedir.
+Duruşlar ve chibi ölçüleri `pozlar.js`, 2D göz ve ağızlar `yuzler.cjs` içinde. Python tarafı numpy, scipy ve Pillow ister. Görseller animasyonlu değildir, her PNG tek karedir.
 
 ## Lisans
 

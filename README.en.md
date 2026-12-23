@@ -78,7 +78,7 @@ node cek.cjs <path to puppeteer-core>
 python murekkep.py
 ```
 
-Poses and chibi proportions live in `pozlar.js`. The Python step needs numpy, scipy and Pillow. The images are not animated, each PNG is a single frame.
+Poses and chibi proportions live in `pozlar.js`, the 2D eyes and mouths in `yuzler.cjs`. The Python step needs numpy, scipy and Pillow. The images are not animated, each PNG is a single frame.
 
 ## License
 

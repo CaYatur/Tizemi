@@ -1,7 +1,7 @@
 [
-  {"ad": "tam-boy", "poz": "peace", "yaw": 0.25, "goz": "wink", "kamera": {"w": 2400, "h": 3000, "y": 0.88, "boy": 1.95}},
-  {"ad": "chibi-durus", "poz": "c_dur", "yaw": 0.25, "goz": "open", "agiz": "smile", "chibi": 1, "kamera": {"w": 2000, "h": 2200, "y": 0.76, "boy": 1.72}},
-  {"ad": "chibi-selam", "poz": "c_selam", "yaw": 0.2, "goz": "happy", "agiz": "a", "chibi": 1, "kamera": {"w": 2000, "h": 2200, "y": 0.76, "boy": 1.72}},
+  {"ad": "chibi-durus", "poz": "c_dur", "yaw": 0.14, "goz": "open", "agiz": "smile", "chibi": 1, "kamera": {"w": 2000, "h": 2200, "y": 0.76, "boy": 1.72}},
+  {"ad": "chibi-selam", "poz": "c_selam", "yaw": 0.14, "goz": "happy", "agiz": "a", "chibi": 1, "kamera": {"w": 2000, "h": 2200, "y": 0.76, "boy": 1.72}},
   {"ad": "chibi-cosku", "poz": "c_cosku", "yaw": 0, "goz": "wink", "agiz": "grin", "chibi": 1, "kamera": {"w": 2000, "h": 2200, "y": 0.76, "boy": 1.72}},
-  {"ad": "chibi-kosu", "poz": "c_kos", "yaw": 0.75, "goz": "focus", "agiz": "grin", "chibi": 1, "kamera": {"w": 2000, "h": 2200, "y": 0.76, "boy": 1.72}}
+  {"ad": "chibi-kosu", "poz": "c_kos", "yaw": 0.52, "goz": "focus", "agiz": "grin", "chibi": 1, "kamera": {"w": 2000, "h": 2200, "y": 0.76, "boy": 1.72}},
+  {"ad": "tam-boy", "poz": "peace", "yaw": 0.25, "goz": "wink", "kamera": {"w": 2400, "h": 3000, "y": 0.88, "boy": 1.95}}
 ]
