@@ -27,6 +27,7 @@
 - `model/tizemi.blend`: Blender 5.1 source.
 - `oyun/`: compact web version and textures (5.7 MB and 4.3 MB with textures).
 - `tizemi.js`: toon shading, outline, styles, moves, hair and skirt physics for three.js.
+- `2d/`: ready-made 2D drawings (transparent PNG).
 - `kaynak/`: the Blender scripts that build the model from scratch.
 
 ## Use with three.js
@@ -64,6 +65,20 @@ node renksiz.mjs ../model/tizemi.glb ../model/tizemi-ekli.glb ../model/tizemi-ha
 ```
 
 The face and hair images are drawn by `ciz.cjs`, the fabric images are baked by `doku.cjs` (needs puppeteer-core, three and Chrome).
+
+## 2D version
+
+<img src="2d/tam-boy.png" width="210" alt="Full-body drawing"> <img src="2d/chibi-selam.png" width="210" alt="Chibi, waving"> <img src="2d/chibi-cosku.png" width="210" alt="Chibi, jumping">
+
+The PNGs in `2d/` have a transparent background: use them directly as stickers, avatars, stream overlays, posters or in a 2D game. They are generated from the model, there is no separate hand-drawn file. For a new pose add a line to `kaynak/2d/isler.json` (pose, angle, style, eyes, mouth), then:
+
+```
+cd kaynak/2d
+node cek.cjs <path to puppeteer-core>
+python murekkep.py
+```
+
+Poses and chibi proportions live in `pozlar.js`. The Python step needs numpy, scipy and Pillow. The images are not animated, each PNG is a single frame.
 
 ## License
 

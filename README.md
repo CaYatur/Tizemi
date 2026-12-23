@@ -27,6 +27,7 @@
 - `model/tizemi.blend`: Blender 5.1 kaynağı.
 - `oyun/`: web için küçültülmüş sürüm ve dokular (dokularla birlikte 5,7 MB ve 4,3 MB).
 - `tizemi.js`: three.js için çizgi film gölgelendirmesi, kontur, tarzlar, hareketler, saç ve etek fiziği.
+- `2d/`: hazır 2D çizimler (saydam PNG).
 - `kaynak/`: modeli sıfırdan üreten Blender betikleri.
 
 ## three.js ile kullanım
@@ -64,6 +65,20 @@ node renksiz.mjs ../model/tizemi.glb ../model/tizemi-ekli.glb ../model/tizemi-ha
 ```
 
 Yüz ve saç resimleri `ciz.cjs`, kumaş resimleri `doku.cjs` ile üretilir (puppeteer-core, three ve Chrome ister).
+
+## 2D sürüm
+
+<img src="2d/tam-boy.png" width="210" alt="Tam boy çizim"> <img src="2d/chibi-selam.png" width="210" alt="Chibi, el sallıyor"> <img src="2d/chibi-cosku.png" width="210" alt="Chibi, zıplıyor">
+
+`2d/` klasöründeki PNG'lerin arka planı saydam: çıkartma, profil resmi, yayın kaplaması, afiş ya da 2D oyunda doğrudan kullanabilirsin. Çizimler modelden üretilir, elle çizilmiş ayrı bir dosya yoktur. Yeni bir duruş için `kaynak/2d/isler.json` dosyasına bir satır ekle (duruş, açı, tarz, göz, ağız), sonra:
+
+```
+cd kaynak/2d
+node cek.cjs <puppeteer-core yolu>
+python murekkep.py
+```
+
+Duruşlar ve chibi ölçüleri `pozlar.js` içinde. Python tarafı numpy, scipy ve Pillow ister. Görseller animasyonlu değildir, her PNG tek karedir.
 
 ## Lisans
 
