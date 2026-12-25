@@ -24,7 +24,7 @@ A vocalist in her twenties: hair that fades from black to red, a headset microph
 - `model/tizemi-dokulu.glb`: fabric weave and face tones baked into textures (4096 colour and relief maps). The closest match to the page in Blender and Unity. `tizemi-dokulu-ekli.glb` also carries the accessories.
 - `model/tizemi-ekli.glb`: the same model plus visor, cat ears and ribbon. All three are visible at first, hide what you do not need.
 - `model/tizemi-hafif.glb`: the model with accessories and fewer triangles.
-- `model/tizemi.blend`: Blender 5.1 source. It still holds the previous design for now, `kaynak/yap.py` builds the new one.
+- `model/tizemi.blend`: Blender 5.1 source.
 - `oyun/`: compact web version and textures (6.1 MB and 4.6 MB with textures).
 - `tizemi.js`: toon shading, outline, styles, moves, hair and skirt physics for three.js.
 - `2d/`: ready-made 2D drawings (transparent PNG).

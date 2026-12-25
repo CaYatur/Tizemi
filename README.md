@@ -24,7 +24,7 @@ Yirmili yaşlarında bir solist: siyahtan kırmızıya dönen saçlar, kulaklık
 - `model/tizemi-dokulu.glb`: kumaş örgüsü ve yüz tonu resme işlenmiş sürüm (4096 renk ve kabartma dokusu). Blender ve Unity'de sayfadakine en yakın görünüm. `tizemi-dokulu-ekli.glb` aksesuarları da taşır.
 - `model/tizemi-ekli.glb`: aynı modelin yanında vizör, kedi kulakları ve kurdele. Üçü de açık gelir, istemediğini gizle.
 - `model/tizemi-hafif.glb`: aksesuarlı model, daha az üçgen.
-- `model/tizemi.blend`: Blender 5.1 kaynağı. Şimdilik önceki tasarımı taşıyor, yenisini `kaynak/yap.py` üretir.
+- `model/tizemi.blend`: Blender 5.1 kaynağı.
 - `oyun/`: web için küçültülmüş sürüm ve dokular (dokularla birlikte 6,1 MB ve 4,6 MB).
 - `tizemi.js`: three.js için çizgi film gölgelendirmesi, kontur, tarzlar, hareketler, saç ve etek fiziği.
 - `2d/`: hazır 2D çizimler (saydam PNG).
