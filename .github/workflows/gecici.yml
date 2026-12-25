@@ -16,7 +16,7 @@ jobs:
         run: |
           mkdir -p sonuc; exec > >(tee sonuc/kurulum.log) 2>&1
           sudo apt-get update -q >/dev/null; sudo apt-get install -y -q libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null
-          B=https://download.blender.org/release/Blender5.1; F=$(curl -fsS $B/ | grep -o 'blender-5\.1\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1); echo "$F"
+          B=https://download.blender.org/release/Blender5.1; F=blender-5.1.2-linux-x64.tar.xz; echo "$F"
           cd /tmp; curl -fsSO $B/$F; curl -fsS $B/${F%-linux-x64.tar.xz}.sha256 | grep "$F" | sha256sum -c -
           mkdir blender; tar xf $F -C blender --strip-components=1; ./blender/blender --version
       - name: Kopyala
