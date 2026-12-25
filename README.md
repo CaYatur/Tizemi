@@ -12,7 +12,7 @@ Yirmili yaşlarında bir solist: siyahtan kırmızıya dönen saçlar, kulaklık
 
 | | |
 |---|---|
-| Üçgen | tam sürüm yaklaşık 249 bin, hafif sürüm yaklaşık 173 bin |
+| Üçgen | tam sürüm yaklaşık 251 bin, hafif sürüm yaklaşık 175 bin |
 | İskelet | gövde, kollar, bacaklar, parmaklar; ayrıca kurdele ucu (`kuyruk1`-`kuyruk7`), yan tutamlar (4), saç uçları (`sacUc`, `sacArka`), ceketin eteği (`mont1`, `mont2`, `montYan`, `montArka`) ve etek (16) kemikleri |
 | Yüz | 8 göz ifadesi, 8 ağız şekli (a, e, i, o, u, gülüş, sırıtış, dinlenme) |
 | Tarz | Sahne, Gece, Gündüz, Neon, Altın Encore |
