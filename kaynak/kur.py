@@ -81,7 +81,7 @@ for p in PARTS:
         if p.n is not None: g = p.n(co); mx = p.k.get('nmix', 1.)
         else: g = co - V(0, .012, 0) * 1; g = co - np.c_[np.zeros(len(co)), np.full(len(co), .012), np.minimum(co[:, 2], HC[2])]; g /= np.linalg.norm(g, axis=1)[:, None] + 1e-9; mx = p.k.get('nmix', .60); mx = np.where((nn * g).sum(1) < -.2, 0, mx)[:, None]
         nn = nn * (1 - mx) + g * mx; nn /= np.linalg.norm(nn, axis=1)[:, None] + 1e-9; me.normals_split_custom_set_from_vertices([tuple(x) for x in nn])
-    if p.mat != 'hair' and p.mat not in ('goz', 'agiz') and p.name not in ('bas', 'kolluk', 'etek', 'bot', 'botburun', 'taban', 'tabanserit', 'fermuar') and len(o.data.polygons) > 500:
+    if p.mat != 'hair' and p.mat not in ('goz', 'agiz') and p.name not in ('bas', 'kolluk', 'omuz', 'etek', 'bot', 'botburun', 'taban', 'tabanserit', 'fermuar') and len(o.data.polygons) > 500:
         m = o.modifiers.new('d', 'DECIMATE'); m.ratio = .85 if p.name in ('omuz', 'omuzserit', 'bluz') else .70 if p.name in ('mont', 'montyaka') else .48 if p.k.get('solid') else .45; bpy.context.view_layer.objects.active = o; o.modifiers.move(len(o.modifiers) - 1, 0); bpy.ops.object.modifier_apply(modifier='d')
     o.data.transform(__import__('mathutils').Matrix.Translation(Vector(U3)))
 # malzemeye göre birleştir: aynı malzemeler tek çizim

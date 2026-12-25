@@ -15,6 +15,7 @@ b_ = PARTS[-1]; z = b_.v[:, 2]; a = np.arctan2(b_.v[:, 0], -(b_.v[:, 1] - .006))
 # göğüs hattı: giysinin altından hafifçe belli olan yumuşak bir kavis
 def gogus(x, z): d = z - 1.176; return .0085 * np.exp(-((np.abs(x) - .043) / .036) ** 2) * np.exp(-(d / np.where(d > 0, .046, .033)) ** 2)
 b_.v[:, 1] -= gogus(b_.v[:, 0], b_.v[:, 2]) * smooth(-(b_.v[:, 1] - .006), .02, .06)
+b_.v[:, 0] -= np.sign(b_.v[:, 0]) * .010 * smooth(np.abs(b_.v[:, 0]), .090, .114) * smooth(b_.v[:, 2], 1.13, 1.18)  # ceketin altında kalan omuzlar kolun kumaşına değmez
 body('yaka', 'orgu', [[1.312, 0.0465, 0.0450, 0.0470, .010, 2], [1.335, 0.0445, 0.0430, 0.0450, .010, 2], [1.341, 0.0435, 0.0420, 0.0440, .010, 2], [1.334, 0.0415, 0.0400, 0.0420, .010, 2]], n=10, seg=48, bones=['neck', 'chest'])
 body('yakaserit', 'kirmizi', [[1.317, 0.0472, 0.0457, 0.0477, .010, 2], [1.3225, 0.0472, 0.0457, 0.0477, .010, 2]], n=3, seg=48, bones=['neck', 'chest'])
 # iç giysi: yarım fermuar; örgü tizemi.js gölgelendiricisinde yüzeye işlenir
@@ -67,18 +68,18 @@ eg = np.array([[1, 0, 0], [0, 1, .15], [0, 0, 1]])  # kemerin eğimi
 box('toka', 'metal', (-.016, kemery(-.016) - .0010, .9795), (.0185, .0036, .0190), eg, 'hips'); box('toka2', 'kirmizi', (-.016, kemery(-.016) - .0040, .9795), (.0082, .0018, .0122), eg, 'hips')
 kx = .045; box('koprü', 'beyaz', (kx, kemery(kx) - .0004, .9795), (.0052, .0030, .0195), rot((0, 0, 1), .26) @ eg, 'hips')
 # mont: kısa, bol, önü açık. Açı 0 önde
-# göğsün altında serbest sallanan etek: önde ikişer, yanlarda ve arkada birer kemik
+# göğsün altında serbest sallanan etek: önde, yanlarda ve arkada ikişer kemik
 for s, q in (('L', 1), ('R', -1)):
-    P = [V(q * .107, -.0705, 1.165), V(q * .114, -.078, 1.070), V(q * .114, -.0755, .962)]; bone('mont1' + s, P[0], P[1], 'chest'); bone('mont2' + s, P[1], P[2], 'mont1' + s); bone('montYan' + s, (q * .146, .026, 1.135), (q * .149, .027, .962), 'chest')
-bone('montArka', (0, .114, 1.150), (0, .124, .962), 'chest')
+    P = [V(q * .107, -.0705, 1.165), V(q * .114, -.078, 1.050), V(q * .114, -.0755, .962)]; bone('mont1' + s, P[0], P[1], 'chest'); bone('mont2' + s, P[1], P[2], 'mont1' + s); bone('montYan' + s, (q * .146, .026, 1.145), (q * .150, .027, 1.050), 'chest'); bone('montYan2' + s, (q * .150, .027, 1.050), (q * .149, .027, .962), 'montYan' + s)
+bone('montArka', (0, .114, 1.155), (0, .120, 1.050), 'chest'); bone('montArka2', (0, .120, 1.050), (0, .124, .962), 'montArka')
 def montsal(v, W):  # W'nin alt kısmını sallanan kemiklere devreder; açı 0 önde
-    z, x = v[:, 2], v[:, 0]; A = np.abs(np.arctan2(x, -(v[:, 1] - .008))); h = 1 - smooth(z, 1.060, 1.170); lo = 1 - smooth(z, 1.015, 1.115); W = {n: w * (1 - h) for n, w in W.items()}
+    z, x = v[:, 2], v[:, 0]; A = np.abs(np.arctan2(x, -(v[:, 1] - .008))); h = 1 - smooth(z, 1.060, 1.170); lo = 1 - smooth(z, 1.005, 1.085); W = {n: w * (1 - h) for n, w in W.items()}
     yan = np.interp(A, [.85, 1.75, 2.0, PI], [0, 1, 1, 0]); ark = np.interp(A, [2.0, PI], [0, 1]); on = 1 - yan - ark
-    for s, q in (('L', 1), ('R', -1)): m = x * q > 0; W['mont1' + s] = h * on * (1 - lo) * m; W['mont2' + s] = h * on * lo * m; W['montYan' + s] = h * yan * m
-    W['montArka'] = h * ark; return W
-def jw(v):
-    z = v[:, 2]; ax = np.abs(v[:, 0]); b = smooth(z, 1.02, 1.12); arm = smooth(ax, .082, .142) * smooth(z, 1.12, 1.22); W = {'spine': (1 - b) * .8 + 0*z, 'hips': (1 - b) * .2, 'chest': b * (1 - arm * .75)}
-    for s, q in (('L', 1), ('R', -1)): m = (v[:, 0] * q > 0); W['shoulder' + s] = b * arm * .40 * m; W['upperArm' + s] = b * arm * .35 * m
+    for s, q in (('L', 1), ('R', -1)): m = x * q > 0; W['mont1' + s] = h * on * (1 - lo) * m; W['mont2' + s] = h * on * lo * m; W['montYan' + s] = h * yan * (1 - lo) * m; W['montYan2' + s] = h * yan * lo * m
+    W['montArka'] = h * ark * (1 - lo); W['montArka2'] = h * ark * lo; return W
+def jw(v):  # kırmızı çizgi ve altı kolu hiç izlemez: kol kalkınca da dümdüz kalır. Yalnız omuz başı köprücükle oynar
+    z = v[:, 2]; ax = np.abs(v[:, 0]); b = smooth(z, 1.02, 1.12); arm = smooth(ax, .070, .118) * smooth(z, 1.2075, 1.250); W = {'spine': (1 - b) * .8 + 0*z, 'hips': (1 - b) * .2, 'chest': b * (1 - arm)}
+    for s, q in (('L', 1), ('R', -1)): m = (v[:, 0] * q > 0); W['shoulder' + s] = b * arm * m
     return montsal(v, W)
 JR = [[.962, .1500, .1230, .1180, .006, 2.2], [.985, .1545, .1290, .1215, .006, 2.2], [1.030, .1540, .1300, .1190, .007, 2.2], [1.090, .1510, .1285, .1130, .008, 2.25], [1.140, .1480, .1250, .1085, .008, 2.3], [1.185, .1420, .1170, .1030, .008, 2.4], [1.228, .1310, .0955, .0960, .009, 2.4], [1.264, .1070, .0700, .0830, .011, 2.3], [1.288, .0750, .0570, .0680, .012, 2.1], [1.300, .0650, .0510, .0610, .013, 2.0]]
 JT = [r[0] for r in JR]; acik = lambda z: np.interp(z, [.962, 1.03, 1.12, 1.20, 1.26, 1.30], [.70, .60, .50, .455, .47, .52])  # ön açıklık: yakada dar, etekte geniş
@@ -104,7 +105,8 @@ for q in (0, 1):
     for mat, KP in (('siyah', ((.0052, -.0012), (.0046, .0013), (.0006, .0016), (-.0006, .0008), (-.0006, -.0044), (.0040, -.0070))), ('metal', ((.0008, .0004), (.0004, .0021), (-.0008, .0025), (-.0019, .0018), (-.0022, .0004), (-.0016, -.0012), (-.0004, -.0014)))):
         US = np.linspace(0, S_[-1], 84); vs = [p + R[0] * x + R[1] * h for p, R in map(kk, US) for x, h in KP]; Part('fermuar', mat, np.array(vs), grid(len(US), len(KP), False, flip=q == 1), None, jw)
     dizi('fermuar', 'metal', [(lambda p, R: (p - R[0] * .0032 + R[1] * .0006, R, (.0016, .0011, .0011)))(*kk(u)) for u in np.arange(.0030, S_[-1] - .002, .0037)], jw); p, R = kk(.0012); dizi('fermuar', 'metal', [(p - R[0] * .0022 + R[1] * .0008, R, (.0032, .0018, .0026))], jw)
-ceket('omuz', 'siyah', 1.2030, 1.300, 0, 26, 110, solid=.005); ceket('omuzserit', 'kirmizi', 1.1965, 1.2065, .0016, 4, 110, .008, .992)
+# omuz parçası ve kırmızı şeridi koltuk altından da kesintisiz dolanır; koltuk altını dolduran kumaş da aynı siyahtır
+ceket('omuz', 'siyah', 1.2030, 1.300, 0, 30, 148, solid=.005); ceket('omuzserit', 'kirmizi', 1.1965, 1.2065, .0012, 4, 148, .008, .992)
 # dik yaka: boyundan ayrı durur, uçları dışa açılır
 v = []; NY, SY = 16, 80
 for i, t in enumerate(np.linspace(0, 1, NY)):
@@ -113,7 +115,7 @@ for i, t in enumerate(np.linspace(0, 1, NY)):
 Part('montyaka', 'siyah', np.concatenate(v), grid(NY, SY, False), None, ['chest', 'neck'], solid=.006, pw=2)
 # kol: bol, bilekte lastik
 for s, q in (('L', 1), ('R', -1)):
-    f = (lambda P: P) if q > 0 else MIR; B = ['upperArm' + s, 'lowerArm' + s]; at = lambda u: SH + d * u if u < .232 else EL + unit(WR - EL) * (u - .232); aw = lambda v, s=s, q=q, d=d: (lambda u, c: {'shoulder' + s: c * .45, 'chest': c * .15, 'upperArm' + s: (1 - smooth(u, .175, .275)) * (1 - c * .6), 'lowerArm' + s: smooth(u, .175, .275) * (1 - c * .6)})(((v * V(q, 1, 1) - SH) @ unit(WR - SH)) / np.linalg.norm(WR - SH) * .444, 1 - smooth(((v * V(q, 1, 1) - SH) @ d), -.01, .07))
+    f = (lambda P: P) if q > 0 else MIR; B = ['upperArm' + s, 'lowerArm' + s]; at = lambda u: SH + d * u if u < .232 else EL + unit(WR - EL) * (u - .232); aw = lambda v, s=s, q=q, d=d: (lambda u, c: {'shoulder' + s: c, 'upperArm' + s: (1 - smooth(u, .175, .275)) * (1 - c), 'lowerArm' + s: smooth(u, .175, .275) * (1 - c)})(((v * V(q, 1, 1) - SH) @ unit(WR - SH)) / np.linalg.norm(WR - SH) * .444, 1 - smooth(((v * V(q, 1, 1) - SH) @ d), -.085, -.050))
     P = [[*(at(u) - V(0, 0, .030) * max(0, (-.030 - u) / .034)), a, b] for u, a, b in ((-.064, .003, .006), (-.056, .015, .022), (-.045, .022, .033), (-.018, .033, .043), (.008, .0405, .049), (.035, .0460, .0530), (.10, .0480, .0520), (.18, .0460, .0490), (.235, .0455, .0480), (.30, .0510, .0530), (.350, .0545, .0555), (.384, .0460, .0480), (.400, .0315, .0335))]
     # kumaş kıvrımları: dirsek içinde toplanır, bileğe doğru büzülür; dış kolda şerit
     NR, NS = 56, 48; t = tube('kolluk', 'beyaz', f(P), n=NR, seg=NS, up=(0, -1, 0), bones=aw, caps=(False, False), solid=.003); u = np.repeat(np.linspace(0, 1, NR), NS); an = np.tile(2*PI*np.arange(NS)/NS, NR); c = np.repeat(spline([p[:3] for p in f(P)], NR), NS, 0); D = t.v - c; Dn = D / (np.linalg.norm(D, axis=1)[:, None] + 1e-9); on_ = -Dn[:, 1]
