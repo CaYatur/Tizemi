@@ -4,7 +4,7 @@
 
 ![Tizemi in her five styles](gorsel/kapak.webp)
 
-A vocalist in her twenties: hair that fades from black to red, a headset microphone, a cropped jacket, and one long and one short sock.
+A vocalist in her twenties: hair that fades from black to red, a headset microphone, an open cropped jacket, and one long and one short sock.
 
 **[Try her in the browser](https://cayatur.github.io/Tizemi/?en)** · [On stage in Encore](https://github.com/CaYatur/CaYaGame-Encore) · [Her stage partner, Kovaru](https://github.com/CaYatur/Kovaru)
 
@@ -12,8 +12,8 @@ A vocalist in her twenties: hair that fades from black to red, a headset microph
 
 | | |
 |---|---|
-| Triangles | about 234 thousand in the full version, about 157 thousand in the light one |
-| Skeleton | body, arms, legs and fingers, plus bones for the ponytail (7), side locks (4) and skirt (16) |
+| Triangles | about 249 thousand in the full version, about 173 thousand in the light one |
+| Skeleton | body, arms, legs and fingers, plus bones for the ribbon tail (`kuyruk1`-`kuyruk7`), side locks (4) and skirt (16) |
 | Face | 8 eye expressions, 8 mouth shapes (a, e, i, o, u, smile, grin, rest) |
 | Styles | Stage, Midnight, Daylight, Neon, Gold Encore |
 | Accessories | visor, cat ears, ribbon (separate parts) |
@@ -21,11 +21,11 @@ A vocalist in her twenties: hair that fades from black to red, a headset microph
 ## Files
 
 - `model/tizemi.glb`: for Blender, Unity, Godot, Unreal and similar. Textures included.
-- `model/tizemi-dokulu.glb`: fabric weave, stitching and face tones baked into textures (4096 colour and relief maps). The closest match to the page in Blender and Unity. `tizemi-dokulu-ekli.glb` also carries the accessories.
+- `model/tizemi-dokulu.glb`: fabric weave and face tones baked into textures (4096 colour and relief maps). The closest match to the page in Blender and Unity. `tizemi-dokulu-ekli.glb` also carries the accessories.
 - `model/tizemi-ekli.glb`: the same model plus visor, cat ears and ribbon. All three are visible at first, hide what you do not need.
 - `model/tizemi-hafif.glb`: the model with accessories and fewer triangles.
-- `model/tizemi.blend`: Blender 5.1 source.
-- `oyun/`: compact web version and textures (5.7 MB and 4.3 MB with textures).
+- `model/tizemi.blend`: Blender 5.1 source. It still holds the previous design for now, `kaynak/yap.py` builds the new one.
+- `oyun/`: compact web version and textures (6.1 MB and 4.6 MB with textures).
 - `tizemi.js`: toon shading, outline, styles, moves, hair and skirt physics for three.js.
 - `2d/`: ready-made 2D drawings (transparent PNG).
 - `kaynak/`: the Blender scripts that build the model from scratch.
