@@ -7,7 +7,7 @@ BURA=pathlib.Path(__file__).resolve().parent; CIKTI=BURA.parent.parent/'2d'
 def oku(a,k): return np.asarray(Image.open(BURA/'katman'/f'{a}-{k}.png').convert('RGBA')).astype(np.float32)
 def disk(m,r): return nd.distance_transform_edt(~m)<=r if m.any() else m
 def yumusat(m,s): return nd.gaussian_filter(m.astype(np.float32),s)
-def ciz(a,kucuk=2,kal=1.0,cikti=None):
+def ciz(a,kucuk=2,kal=.66,cikti=None):
     c,z,n=oku(a,0),oku(a,1),oku(a,2); al=z[...,3]>127; H=c.shape[0]; u=H/3000*kal
     dz=(z[...,0]+z[...,1]/255)/255*2.4; dz=np.where(al,dz,9.); kim=np.round(z[...,2]/255*20).astype(int); N=n[...,:3]/127.5-1
     E=np.zeros(al.shape,np.float32); K=np.zeros_like(E); F=np.zeros_like(E)
@@ -29,10 +29,14 @@ def ciz(a,kucuk=2,kal=1.0,cikti=None):
         b=np.bincount(l.ravel()); b[0]=0; return b[l]>=s*u*u
     buyuk,orta,ince=temiz(buyuk,60),temiz(orta,60),temiz(ince,140)
     L=np.maximum.reduce([yumusat(disk(dis,5.2*u),1.6*u),yumusat(disk(nd.binary_erosion(disk(buyuk,3*u),iterations=max(1,int(2*u))),2.1*u),1.3*u),yumusat(disk(nd.binary_erosion(disk(orta,3*u),iterations=max(1,int(2*u))),.9*u),1.1*u),yumusat(ince,.9*u)*1.0])
+    # saçta çizgi daha ince: uçlar akıcı kalır
+    sb=yumusat(disk(sac,4*u),2*u); Ls=np.maximum.reduce([yumusat(disk(dis,2.6*u),1.2*u),yumusat(disk(nd.binary_erosion(disk((buyuk|orta)&sac,3*u),iterations=max(1,int(2*u))),.6*u),.9*u)*.9,yumusat(ince,.9*u)*.9]); L=L*(1-sb)+Ls*sb
     L=np.clip((L-.36)/.22,0,1)
+    # çizgiden ince sivri uçlar (saç) çizgiye boğulmaz: kendi rengiyle kalır
+    ucl=al&(sac|disk(sac&dis,3*u))&~disk(nd.distance_transform_edt(al)>5.5*u,6.5*u); L=np.where(yumusat(ucl,1.2*u)>.30,L*(1-.80*np.clip(yumusat(ucl,1.2*u)*1.6,0,1)),L)
     A=np.maximum(al.astype(np.float32),L)
     rgb=c[...,:3].copy(); doldur=nd.distance_transform_edt(~al,return_distances=False,return_indices=True); rgb=rgb[doldur[0],doldur[1]]
-    koyu=nd.uniform_filter(rgb,(int(9*u)|1,int(9*u)|1,1)); ren=koyu*np.array([.26,.17,.24])+np.array([14,7,16]); dk=yumusat(disk(dis,9*u),2*u)[...,None]; isik=nd.maximum_filter(koyu.max(-1),int(7*u)|1)[...,None]; kk=np.clip((62-isik)/16,0,1); ren=ren*(1-kk)+(koyu*1.35+np.array([34,32,46]))*kk; ren=ren*(1-dk)+np.array([26,18,30])*dk
+    koyu=nd.uniform_filter(rgb,(int(9*u)|1,int(9*u)|1,1)); ren=koyu*np.array([.26,.17,.24])+np.array([14,7,16]); dk=(yumusat(disk(dis,9*u),2*u)*(1-.55*sb))[...,None]; isik=nd.maximum_filter(koyu.max(-1),int(7*u)|1)[...,None]; kk=np.clip((62-isik)/16,0,1); ren=ren*(1-kk)+(koyu*1.35+np.array([34,32,46]))*kk; ren=ren*(1-dk)+np.array([26,18,30])*dk
     rgb=rgb*(1-L[...,None])+ren*L[...,None]
     o=np.dstack([rgb*A[...,None],A*255]); im=Image.fromarray(np.clip(o,0,255).astype(np.uint8),'RGBa').resize((c.shape[1]//kucuk,H//kucuk),Image.LANCZOS).convert('RGBA'); CIKTI.mkdir(exist_ok=True); im.save(cikti or CIKTI/f'{a}.png',optimize=True); return im
 if __name__=='__main__':

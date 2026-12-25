@@ -5,7 +5,7 @@ def yuzgolge(v):
     r = np.sqrt(((ax - .0470) / .0230) ** 2 + ((z - .0640) / .0185) ** 2); a = np.arctan2(z - .0640, ax - .0470)
     alt = .0 * np.exp(-((r - 1.45) / .60) ** 2) * smooth(-np.sin(a + .30), -.30, 1.); cene = .018 * smooth(ax, .030, .060) * smooth(.024 + .55 * (ax - .030) - z, -.008, .010)
     # derinlik: kâkülün altı, göz çukurunun burun yanı, yüzün iki kenarı, alt dudağın altı
-    ic = .040 * g(ax, .0150, .0090) * g(z, .1060, .0170); kenar = .125 * smooth(ax + .10 * np.maximum(.060 - z, 0), .050, .071) * (1 - smooth(z, .110, .150)); dud = .022 * g(ax, 0, .013) * g(z, .0205, .0045)
+    ic = .040 * g(ax, .0150, .0090) * g(z, .1060, .0170); kenar = .055 * smooth(ax + .10 * np.maximum(.060 - z, 0), .050, .071) * (1 - smooth(z, .110, .150)); dud = .022 * g(ax, 0, .013) * g(z, .0205, .0045)
     return 1 - np.clip(.24 * smooth(z - .145, -.012, .010) + cene + alt + ic + kenar + dud, 0, .30) * on
 # çizer gölgesi: ışığa bağlı olmayan yumuşak ton. Renk özniteliğinin alfasında saklanır: .5 nötr, altı gölge, üstü parlama
 def yuzton(v):
@@ -14,7 +14,7 @@ def yuzton(v):
     s_ = .46 * g(ax, .0078, .0036) * arda(.064, .090, .012) * golge + .80 * g(ax, 0, .0062) * g(z, .0548, .0030) + .34 * g(ax, .0165, .0095) * g(z, .1120, .0120) + .40 * g(ax, .0430, .0210) * g(z, .1235, .0060)
     s_ += .20 * g(ax, hat + .003, .0120) * smooth(z, .024, .044) * (1 - smooth(z, .050, .070)) + .62 * smooth(ax, .0570, .0760) * (1 - smooth(z, .110, .140)) + .55 * (1 - smooth(z + .10 * ax, -.001, .0130)) + .40 * g(ax, 0, .0115) * g(z, .0205, .0036) + .12 * g(ax, .0235, .0050) * g(z, .0330, .0060)
     p_ = .85 * g(x, .0012, .0026) * arda(.066, .098, .008) + .95 * g(x, .0014, .0034) * g(z, .0620, .0034) + .60 * g(ax, .0420, .0125) * g(z, .0640, .0085) + .60 * g(ax, 0, .0120) * g(z, .0095, .0060) + .40 * g(ax, 0, .0110) * g(z, .0275, .0028)
-    return .5 + .5 * np.clip(p_ - s_, -1, 1) * on
+    return .5 + .5 * np.clip(p_ * .55 - s_ * .42, -1, 1) * on  # çizgi film yüzü: neredeyse düz aydınlık
 # --- Blender'a kur, iskelete bağla, dışa aktar
 COL = {'ten': '#f7cfb9', 'goz': '#ffffff', 'agiz': '#ffffff', 'hair': '#ffffff', 'siyah': '#1b1a20', 'sort': '#1b1a20', 'orgu': '#24222b', 'beyaz': '#f1ede8', 'kirmizi': '#d92332', 'metal': '#c9ccd4', 'isik': '#ff5a45', 'cam': '#ff8a70'}
 def lin(h): c = [int(h[i:i+2], 16) / 255 for i in (1, 3, 5)]; return [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c] + [1]
@@ -68,8 +68,8 @@ for p in PARTS:
         for f, u in zip(me.polygons, p.uv):
             for l, c in zip(f.loop_indices, u): ul.data[l].uv = c
     else: me.uv_layers.new(name='UVMap')
-    if True: TN = yuzton(p.v) if p.name == 'bas' else np.full(len(p.v), .5); ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); [setattr(ca.data[i], 'color', (g_, g_, g_, TN[i])) for i, g_ in enumerate(1 - .25 * smooth(p.v[:, 2], 1.325, 1.345) if p.name == 'boyun' else yuzgolge(p.v) if p.name == 'bas' else np.ones(len(p.v)))]
-    if p.name.startswith(('bas', 'lastik', 'mans', 'kapak', 'halka', 'yastik', 'etek', 'kolluk', 'kulaklikbant', 'corap', 'bacak', 'tirnak', 'eldiven', 'ic_')): at_ = me.attributes.new('koru', 'FLOAT', 'POINT'); at_.data.foreach_set('value', np.ones(len(me.vertices), 'f'))
+    if True: TN = yuzton(p.v) if p.name == 'bas' else p.k.get('kontur', np.full(len(p.v), .5 if p.mat != 'hair' else 1.)); ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); [setattr(ca.data[i], 'color', (g_, g_, g_, TN[i])) for i, g_ in enumerate(1 - .25 * smooth(p.v[:, 2], 1.325, 1.345) if p.name == 'boyun' else yuzgolge(p.v) if p.name == 'bas' else np.ones(len(p.v)))]
+    if p.name.startswith(('bas', 'lastik', 'mans', 'kapak', 'halka', 'yastik', 'etek', 'kolluk', 'kulaklikbant', 'corap', 'bacak', 'tirnak', 'eldiven', 'fermuar', 'omuzserit', 'botburun', 'botserit', 'taban', 'ic_')): at_ = me.attributes.new('koru', 'FLOAT', 'POINT'); at_.data.foreach_set('value', np.ones(len(me.vertices), 'f'))
     W = weights(p); bind(o, W)
     if p.k.get('solid'):
         if p.k.get('inner'): me.materials.append(MATS[p.k['inner']])
@@ -81,8 +81,8 @@ for p in PARTS:
         if p.n is not None: g = p.n(co); mx = p.k.get('nmix', 1.)
         else: g = co - V(0, .012, 0) * 1; g = co - np.c_[np.zeros(len(co)), np.full(len(co), .012), np.minimum(co[:, 2], HC[2])]; g /= np.linalg.norm(g, axis=1)[:, None] + 1e-9; mx = p.k.get('nmix', .60); mx = np.where((nn * g).sum(1) < -.2, 0, mx)[:, None]
         nn = nn * (1 - mx) + g * mx; nn /= np.linalg.norm(nn, axis=1)[:, None] + 1e-9; me.normals_split_custom_set_from_vertices([tuple(x) for x in nn])
-    if p.mat != 'hair' and p.mat not in ('goz', 'agiz') and p.name not in ('bas', 'kolluk', 'etek', 'bot', 'botburun', 'taban', 'tabanserit') and len(o.data.polygons) > 500:
-        m = o.modifiers.new('d', 'DECIMATE'); m.ratio = .85 if p.name in ('omuz', 'omuzserit', 'bluz') else .48 if p.k.get('solid') else .45; bpy.context.view_layer.objects.active = o; o.modifiers.move(len(o.modifiers) - 1, 0); bpy.ops.object.modifier_apply(modifier='d')
+    if p.mat != 'hair' and p.mat not in ('goz', 'agiz') and p.name not in ('bas', 'kolluk', 'etek', 'bot', 'botburun', 'taban', 'tabanserit', 'fermuar') and len(o.data.polygons) > 500:
+        m = o.modifiers.new('d', 'DECIMATE'); m.ratio = .85 if p.name in ('omuz', 'omuzserit', 'bluz') else .70 if p.name in ('mont', 'montyaka') else .48 if p.k.get('solid') else .45; bpy.context.view_layer.objects.active = o; o.modifiers.move(len(o.modifiers) - 1, 0); bpy.ops.object.modifier_apply(modifier='d')
     o.data.transform(__import__('mathutils').Matrix.Translation(Vector(U3)))
 # malzemeye göre birleştir: aynı malzemeler tek çizim
 bpy.ops.object.select_all(action='DESELECT'); groups = {}
@@ -106,7 +106,7 @@ cikar('tizemi', False); cikar('tizemi-ekli'); bpy.ops.file.pack_all(); bpy.ops.w
 for o in [x for x in bpy.data.objects if x.type == 'MESH' and x.name in groups]:
     n = len(o.data.polygons)
     if o.name not in ('sac', 'beden'): continue
-    m = o.modifiers.new('d', 'DECIMATE'); m.ratio = {'sac': .72, 'beden': .42}[o.name]
+    m = o.modifiers.new('d', 'DECIMATE'); m.ratio = {'sac': .66, 'beden': .42}[o.name]
     if 'koru' in o.data.attributes: q_ = np.zeros(len(o.data.vertices), 'f'); o.data.attributes['koru'].data.foreach_get('value', q_); g_ = o.vertex_groups.new(name='koru'); g_.add([int(i) for i in np.nonzero(q_ > .5)[0]], 1., 'REPLACE'); m.vertex_group = 'koru'; m.invert_vertex_group = True; m.vertex_group_factor = 10; pf_ = sum(1 for p_ in o.data.polygons if q_[p_.vertices[0]] > .5) / n; m.ratio = pf_ + (1 - pf_) * .34  # oran korunan parçaları da sayar
     bpy.context.view_layer.objects.active = o; o.modifiers.move(len(o.modifiers) - 1, 0); bpy.ops.object.modifier_apply(modifier='d'); 'koru' in o.vertex_groups and o.vertex_groups.remove(o.vertex_groups['koru']); o.data.calc_loop_triangles(); print('PARCA hafif', o.name, len(o.data.loop_triangles))
 cikar('tizemi-hafif'); print('BİTTİ')
