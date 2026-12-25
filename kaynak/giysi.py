@@ -92,7 +92,7 @@ def ceket(name, mat, z0, z1, off, n, seg, u0=0., u1=1., solid=0, mats=None, ek=l
         vs.append(np.stack([x, y, np.full(seg, z) - on * alt * .012 + ek(A)], 1))
     return Part(name, mat, np.concatenate(vs), grid(n, seg, False), None, jw, mats=mats, solid=solid, **k)
 ceket('mont', 'beyaz', .985, 1.2030, 0, 40, 124, solid=.005)
-ceket('montbel', 'siyah', .962, .9995, .0020, 9, 124, -.0015, 1.0015, solid=.007)
+ceket('montbel', 'siyah', .962, .9995, .0020, 9, 124, -.0015, 1.0015, solid=.0084)
 # fermuar: ön kenar boyunca eşit genişlikte koyu bant, ince metal kordon ve açıklığa bakan dişler
 for q in (0, 1):
     NF = 160; du = .012; g_ = ceket('x', 'metal', .964, 1.298, .0012, NF, 2, *((0., du) if q == 0 else (1., 1. - du))); PARTS.remove(g_); G = g_.v.reshape(NF, 2, 3); S_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, 0], axis=0), axis=1))]
