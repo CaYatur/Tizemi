@@ -19,12 +19,8 @@ jobs:
           B=https://download.blender.org/release/Blender5.1; F=$(curl -fsS $B/ | grep -o 'blender-5\.1\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1); echo "$F"
           cd /tmp; curl -fsSO $B/$F; curl -fsS $B/${F%-linux-x64.tar.xz}.sha256 | grep "$F" | sha256sum -c -
           mkdir blender; tar xf $F -C blender --strip-components=1; ./blender/blender --version
-      - name: Üret
-        run: |
-          set -o pipefail; cd kaynak
-          /tmp/blender/blender -b --python-exit-code 3 -P yap.py 2>&1 | tee ../sonuc/yap.log
-          /tmp/blender/blender -b --python-exit-code 3 -P temizle.py -- ../model/tizemi.blend 2>&1 | tee ../sonuc/temizle.log
-          cp ../model/tizemi.blend ../sonuc/
+      - name: Kopyala
+        run: cp model/tizemi.blend sonuc/tizemi.blend
       - name: Denetle
         run: |
           set -o pipefail; mkdir /tmp/bos; cp sonuc/tizemi.blend gecici/dogrula.py /tmp/bos/
@@ -34,4 +30,4 @@ jobs:
         if: always()
         run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          git checkout -q -- model; git add -f sonuc; git commit -qm "Geçici sonuç"; git pull -q --rebase origin gecici-uretim; git push -q origin HEAD:gecici-uretim
+          git checkout -q -- model; rm -f sonuc/tizemi.blend; git add -A -f sonuc; git commit -qm "Geçici sonuç"; git pull -q --rebase origin gecici-uretim; git push -q origin HEAD:gecici-uretim
