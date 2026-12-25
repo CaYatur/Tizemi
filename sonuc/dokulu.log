@@ -1,0 +1,25 @@
+00:00.221  blend            | Read blend: "/home/runner/work/Tizemi/Tizemi/model/tizemi.blend"
+AÇILIM 3.908 m2 doluluk 0.464 olcek 2.9006971018582646
+INFO Draco mesh compression is available, use library at /tmp/blender/5.1/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+16:32:23 | INFO: Starting glTF 2.0 export
+16:32:23 | INFO: Extracting primitive: agiz
+16:32:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:32:23 | INFO: Primitives created: 1
+16:32:23 | INFO: Extracting primitive: beden
+16:32:24 | INFO: Primitives created: 7
+16:32:24 | INFO: Extracting primitive: ek_kulak
+16:32:24 | INFO: Primitives created: 2
+16:32:24 | INFO: Extracting primitive: ek_kurdele
+16:32:24 | INFO: Primitives created: 1
+16:32:24 | INFO: Extracting primitive: ek_vizor
+16:32:24 | INFO: Primitives created: 2
+16:32:24 | INFO: Extracting primitive: goz
+16:32:24 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:32:24 | INFO: Primitives created: 1
+16:32:24 | INFO: Extracting primitive: sac.072
+16:32:24 | INFO: Primitives created: 1
+16:32:24 | INFO: Finished glTF 2.0 export in 0.7797727584838867 s
+
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 02:18:37)
+
+Blender quit
