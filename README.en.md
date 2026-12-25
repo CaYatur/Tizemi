@@ -12,8 +12,8 @@ A vocalist in her twenties: hair that fades from black to red, a headset microph
 
 | | |
 |---|---|
-| Triangles | about 251 thousand in the full version, about 175 thousand in the light one |
-| Skeleton | body, arms, legs and fingers, plus bones for the ribbon tail (`kuyruk1`-`kuyruk7`), side locks (4), hair ends (`sacUc`, `sacArka`), jacket hem (`mont1`, `mont2`, `montYan`, `montArka`) and skirt (16) |
+| Triangles | about 260 thousand in the full version, about 178 thousand in the light one |
+| Skeleton | body, arms, legs and fingers, plus bones for the ribbon tail (`kuyruk1`-`kuyruk7`), side locks (4), hair ends (`sacUc`, `sacArka`), jacket hem (`mont1`, `mont2`, `montYan`, `montYan2`, `montArka`, `montArka2`) and skirt (16) |
 | Face | 8 eye expressions, 8 mouth shapes (a, e, i, o, u, smile, grin, rest) |
 | Styles | Stage, Midnight, Daylight, Neon, Gold Encore |
 | Accessories | visor, cat ears, ribbon (separate parts) |

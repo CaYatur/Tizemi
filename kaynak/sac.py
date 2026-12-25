@@ -4,7 +4,7 @@ def Eh(az, el, k): az, el = math.radians(az), math.radians(el); return HC + V(ma
 # enseye ve yanlara dökülen uçlar başla birlikte değil, kendi kemikleriyle hafifçe sallanır
 for s, q in (('L', 1), ('R', -1)): bone('sacUc' + s, (q * .112, .036, CH + .020), (q * .140, .042, CH - .085), 'head'); bone('sacArka' + s, (q * .055, .117, CH + .020), (q * .068, .145, CH - .072), 'head')
 def ucw(v):
-    x = v[:, 0]; az = np.degrees(np.abs(np.arctan2(x, -(v[:, 1] - .012)))); h = 1 - smooth(v[:, 2] - CH, -.045, .045); ark = np.clip((az - 100) / 50, 0, 1); sol = np.clip(.5 + x / .10, 0, 1)
+    x = v[:, 0]; az = np.degrees(np.abs(np.arctan2(x, -(v[:, 1] - .012)))); h = 1 - smooth(v[:, 2] - CH, -.014, .052); ark = np.clip((az - 100) / 50, 0, 1); sol = np.clip(.5 + x / .10, 0, 1)
     return {'head': 1 - h, 'sacUcL': h * (1 - ark) * (x > 0), 'sacUcR': h * (1 - ark) * (x <= 0), 'sacArkaL': h * ark * sol, 'sacArkaR': h * ark * (1 - sol)}
 hout = lambda c: V(0, .012, min(c[2], CH + .15))
 # taban: kafa derisini örten kabuk
