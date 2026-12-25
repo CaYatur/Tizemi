@@ -56,11 +56,19 @@ eg = np.array([[1, 0, 0], [0, 1, .15], [0, 0, 1]])  # kemerin eğimi
 box('toka', 'metal', (-.016, kemery(-.016) - .0010, .9795), (.0185, .0036, .0190), eg, 'hips'); box('toka2', 'kirmizi', (-.016, kemery(-.016) - .0040, .9795), (.0082, .0018, .0122), eg, 'hips')
 kx = .045; box('koprü', 'beyaz', (kx, kemery(kx) - .0004, .9795), (.0052, .0030, .0195), rot((0, 0, 1), .26) @ eg, 'hips')
 # mont: kısa, bol, önü açık. Açı 0 önde
-JB = ['spine', 'chest', 'shoulderL', 'shoulderR', 'upperArmL', 'upperArmR']
+# göğsün altında serbest sallanan etek: önde ikişer, yanlarda ve arkada birer kemik
+for s, q in (('L', 1), ('R', -1)):
+    P = [V(q * .107, -.0705, 1.165), V(q * .114, -.078, 1.070), V(q * .114, -.0755, .962)]; bone('mont1' + s, P[0], P[1], 'chest'); bone('mont2' + s, P[1], P[2], 'mont1' + s); bone('montYan' + s, (q * .146, .026, 1.135), (q * .149, .027, .962), 'chest')
+bone('montArka', (0, .114, 1.150), (0, .124, .962), 'chest')
+def montsal(v, W):  # W'nin alt kısmını sallanan kemiklere devreder; açı 0 önde
+    z, x = v[:, 2], v[:, 0]; A = np.abs(np.arctan2(x, -(v[:, 1] - .008))); h = 1 - smooth(z, 1.060, 1.170); lo = 1 - smooth(z, 1.015, 1.115); W = {n: w * (1 - h) for n, w in W.items()}
+    yan = np.interp(A, [.85, 1.75, 2.0, PI], [0, 1, 1, 0]); ark = np.interp(A, [2.0, PI], [0, 1]); on = 1 - yan - ark
+    for s, q in (('L', 1), ('R', -1)): m = x * q > 0; W['mont1' + s] = h * on * (1 - lo) * m; W['mont2' + s] = h * on * lo * m; W['montYan' + s] = h * yan * m
+    W['montArka'] = h * ark; return W
 def jw(v):
     z = v[:, 2]; ax = np.abs(v[:, 0]); b = smooth(z, 1.02, 1.12); arm = smooth(ax, .082, .142) * smooth(z, 1.12, 1.22); W = {'spine': (1 - b) * .8 + 0*z, 'hips': (1 - b) * .2, 'chest': b * (1 - arm * .75)}
     for s, q in (('L', 1), ('R', -1)): m = (v[:, 0] * q > 0); W['shoulder' + s] = b * arm * .40 * m; W['upperArm' + s] = b * arm * .35 * m
-    return W
+    return montsal(v, W)
 JR = [[.962, .1500, .1230, .1180, .006, 2.2], [.985, .1545, .1290, .1215, .006, 2.2], [1.030, .1540, .1300, .1190, .007, 2.2], [1.090, .1510, .1285, .1130, .008, 2.25], [1.140, .1480, .1250, .1085, .008, 2.3], [1.185, .1420, .1170, .1030, .008, 2.4], [1.228, .1310, .0955, .0960, .009, 2.4], [1.264, .1070, .0700, .0830, .011, 2.3], [1.288, .0750, .0570, .0680, .012, 2.1], [1.300, .0650, .0510, .0610, .013, 2.0]]
 JT = [r[0] for r in JR]; acik = lambda z: np.interp(z, [.962, 1.03, 1.12, 1.20, 1.26, 1.30], [.70, .60, .50, .455, .47, .52])  # ön açıklık: yakada dar, etekte geniş
 def ceket(name, mat, z0, z1, off, n, seg, u0=0., u1=1., solid=0, mats=None, ek=lambda z: 0*z, **k):
