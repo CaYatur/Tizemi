@@ -1,0 +1,10 @@
+00:00.280  blend            | Read blend: "/tmp/bos/tizemi.blend"
+/tmp/bos/dogrula.py:14: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.75, .82, .95, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .9
+00:09.457  render           | Saved: '/home/runner/work/Tizemi/Tizemi/sonuc/on.png'
+00:16.303  render           | Saved: '/home/runner/work/Tizemi/Tizemi/sonuc/arka.png'
+00:40.601  render           | Saved: '/home/runner/work/Tizemi/Tizemi/sonuc/yakin.png'
+TAMAM
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 02:18:37)
+
+Blender quit
