@@ -1,4 +1,4 @@
-// Dokulu sürüm: kumaş örgüsünü, dikişleri ve yüz tonunu tizemi.js'teki hesabın aynısıyla resme işler (renk + kabartma).
+// Dokulu sürüm: kumaş örgüsünü ve yüz tonunu tizemi.js'teki hesabın aynısıyla resme işler (renk + kabartma).
 // Aynı node_modules içinde three de olmalı. node doku.cjs <puppeteer-core yolu> <dokulu.py çıktısı.glb>  ->  ../model/tizemi-dokulu.glb ve tizemi-dokulu-ekli.glb
 const pp = require(process.argv[2]), fs = require('fs'), path = require('path'), http = require('http'), ROOT = path.join(__dirname, '..'), HAM = process.argv[3], N = 4096, KUMAS = ['ten', 'siyah', 'sort', 'kirmizi', 'beyaz', 'orgu'];
 const page = `<!doctype html><canvas id=c></canvas><script type=module>

@@ -48,9 +48,9 @@ def body(name, mat, rings, n=40, seg=48, off=0., bones=None, a0=0., a1=2*math.pi
 def tube(name, mat, P, n=24, seg=16, up=(0, -1, 0), e=2., bones=None, caps=(True, True), flat=0., **k):
     R = spline([list(p) + ([p[3]] if len(p) == 4 else []) for p in P], n); C = R[:, :3]; T = np.gradient(C, axis=0); vs = []; A = 2*math.pi*np.arange(seg)/seg
     for i in range(n): t = unit(T[i]); s = unit(np.cross(t, V(*up))); u = np.cross(s, t); vs.append(C[i] + np.outer(sp(np.cos(A), e) * R[i, 3], s) + np.outer(sp(np.sin(A), e) * R[i, 4], u))
-    v = np.concatenate(vs); F = grid(n, seg, True); U = guv(n, seg, True)
+    v = np.concatenate(vs); F = grid(n, seg, True, flip=True); U = [[u[0], u[3], u[2], u[1]] for u in guv(n, seg, True)]  # yüzler dışa bakar
     for q, i in ((caps[0], 0), (caps[1], n-1)):
-        if q: c = len(v); v = np.vstack([v, C[i]]); F += [(i*seg + (j+1) % seg, i*seg + j, c) if i == 0 else (i*seg + j, i*seg + (j+1) % seg, c) for j in range(seg)]; U += [[(.5, i/(n-1))] * 3] * seg
+        if q: c = len(v); v = np.vstack([v, C[i]]); F += [(i*seg + j, i*seg + (j+1) % seg, c) if i == 0 else (i*seg + (j+1) % seg, i*seg + j, c) for j in range(seg)]; U += [[(.5, i/(n-1))] * 3] * seg
     return Part(name, mat, v, F, U, bones, **k)
 # Saç tutamı: mercek kesitli, sivri uçlu şerit. col: doku sütunu (0-3)
 def lock(P, w, col=0, th=.3, n=18, out=None, root=.55, tip=1.7, mid=.42, bones='head', v0=0., v1=1., twist=0., mat='hair', center=None, name='sac', zmap=None, nm=.30):
@@ -58,14 +58,14 @@ def lock(P, w, col=0, th=.3, n=18, out=None, root=.55, tip=1.7, mid=.42, bones='
     for i in range(n):
         t = unit(T[i]); o = C[i] - (center if center is not None else out(C[i]) if out else V(0, .01, 1.47)); o = unit(o - t * o.dot(t)); q = twist * s[i]; side = unit(np.cross(t, o)); o, side = o * math.cos(q) + side * math.sin(q), side * math.cos(q) - o * math.sin(q); h = th * W[i]
         ring = [C[i] + side * x * W[i] + o * h * (1 - x*x) ** .8 for x in a] + [C[i] + side * x * W[i] - o * h * .45 * (1 - x*x) for x in a[::-1][1:6]]; vs += ring; K = len(ring)
-    F = grid(n, K, True, flip=True); U = []
+    F = grid(n, K, True); U = []
     for i in range(n-1):
         for j in range(K):
             def g(ii, jj):
                 jj %= K; u = (jj if jj <= 6 else 12 - jj) / 6; t = v0 + (v1 - v0) * s[ii] if zmap is None else min(.995, max(.005, (zmap[0] - vs[ii*K + jj][2]) / (zmap[0] - zmap[1])))
                 return ((col + .06 + .88 * u) / 4, 1 - t)
-            U.append([g(i, j), g(i+1, j), g(i+1, j+1), g(i, j+1)])
-    return Part(name, mat, np.array(vs), F, U, bones, hair=True, nmix=nm)
+            U.append([g(i, j), g(i, j+1), g(i+1, j+1), g(i+1, j)])
+    return Part(name, mat, np.array(vs), F, U, bones, hair=True, nmix=nm, kontur=np.repeat(.12 + .88 * smooth(W, .001, .012), K))  # sivri uçta kontur incelir
 def bone(name, a, b, parent=None): BONES[name] = (V(*a), V(*b), parent)
 def segd(p, a, b): d = b - a; t = np.clip(((p - a) @ d) / (d @ d + 1e-12), 0, 1); return np.linalg.norm(p - (a + t[:, None] * d), axis=1)
 def weights(part):
