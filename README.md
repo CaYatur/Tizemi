@@ -13,7 +13,7 @@ Yirmili yaşlarında bir solist: siyahtan kırmızıya dönen saçlar, kulaklık
 | | |
 |---|---|
 | Üçgen | tam sürüm yaklaşık 249 bin, hafif sürüm yaklaşık 173 bin |
-| İskelet | gövde, kollar, bacaklar, parmaklar; ayrıca kurdele ucu (`kuyruk1`-`kuyruk7`), yan tutamlar (4) ve etek (16) kemikleri |
+| İskelet | gövde, kollar, bacaklar, parmaklar; ayrıca kurdele ucu (`kuyruk1`-`kuyruk7`), yan tutamlar (4), saç uçları (`sacUc`, `sacArka`), ceketin eteği (`mont1`, `mont2`, `montYan`, `montArka`) ve etek (16) kemikleri |
 | Yüz | 8 göz ifadesi, 8 ağız şekli (a, e, i, o, u, gülüş, sırıtış, dinlenme) |
 | Tarz | Sahne, Gece, Gündüz, Neon, Altın Encore |
 | Aksesuar | vizör, kedi kulakları, kurdele (ayrı parçalar) |
@@ -26,7 +26,7 @@ Yirmili yaşlarında bir solist: siyahtan kırmızıya dönen saçlar, kulaklık
 - `model/tizemi-hafif.glb`: aksesuarlı model, daha az üçgen.
 - `model/tizemi.blend`: Blender 5.1 kaynağı.
 - `oyun/`: web için küçültülmüş sürüm ve dokular (dokularla birlikte 6,1 MB ve 4,6 MB).
-- `tizemi.js`: three.js için çizgi film gölgelendirmesi, kontur, tarzlar, hareketler, saç ve etek fiziği.
+- `tizemi.js`: three.js için çizgi film gölgelendirmesi, kontur, tarzlar, hareketler, saç, ceket ve etek fiziği.
 - `2d/`: hazır 2D çizimler (saydam PNG).
 - `kaynak/`: modeli sıfırdan üreten Blender betikleri.
 

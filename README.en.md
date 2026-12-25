@@ -13,7 +13,7 @@ A vocalist in her twenties: hair that fades from black to red, a headset microph
 | | |
 |---|---|
 | Triangles | about 249 thousand in the full version, about 173 thousand in the light one |
-| Skeleton | body, arms, legs and fingers, plus bones for the ribbon tail (`kuyruk1`-`kuyruk7`), side locks (4) and skirt (16) |
+| Skeleton | body, arms, legs and fingers, plus bones for the ribbon tail (`kuyruk1`-`kuyruk7`), side locks (4), hair ends (`sacUc`, `sacArka`), jacket hem (`mont1`, `mont2`, `montYan`, `montArka`) and skirt (16) |
 | Face | 8 eye expressions, 8 mouth shapes (a, e, i, o, u, smile, grin, rest) |
 | Styles | Stage, Midnight, Daylight, Neon, Gold Encore |
 | Accessories | visor, cat ears, ribbon (separate parts) |
@@ -26,7 +26,7 @@ A vocalist in her twenties: hair that fades from black to red, a headset microph
 - `model/tizemi-hafif.glb`: the model with accessories and fewer triangles.
 - `model/tizemi.blend`: Blender 5.1 source.
 - `oyun/`: compact web version and textures (6.1 MB and 4.6 MB with textures).
-- `tizemi.js`: toon shading, outline, styles, moves, hair and skirt physics for three.js.
+- `tizemi.js`: toon shading, outline, styles, moves, hair, jacket and skirt physics for three.js.
 - `2d/`: ready-made 2D drawings (transparent PNG).
 - `kaynak/`: the Blender scripts that build the model from scratch.
 
