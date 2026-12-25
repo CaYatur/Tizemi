@@ -12,10 +12,13 @@ def torsow(v):
 body('bluz', 'orgu', rings(.955, 1.322, 12, lambda t: (.0045, .0045, .0045)), n=60, seg=72, bones=torsow)
 def kabar(v, d, cy=.006): r = v - np.c_[np.zeros(len(v)), np.full(len(v), cy), v[:, 2]]; return v + r / (np.linalg.norm(r, axis=1)[:, None] + 1e-9) * np.asarray(d)[:, None]
 b_ = PARTS[-1]; z = b_.v[:, 2]; a = np.arctan2(b_.v[:, 0], -(b_.v[:, 1] - .006)); bel = np.exp(-((z - 1.016) / .020) ** 2); b_.v = kabar(b_.v, .0075 * bel + .0030 * bel * np.sin(9 * a + 1.2 * np.sin(2 * a)) + .0022 * np.sin(z * 95 + 3.2 * np.abs(a)) * smooth(z, 1.02, 1.05) * (1 - smooth(z, 1.09, 1.14)) * smooth(np.abs(a), .15, .5))  # kemerin üstünde toplanan kumaş
+# göğüs hattı: giysinin altından hafifçe belli olan yumuşak bir kavis
+def gogus(x, z): d = z - 1.176; return .0085 * np.exp(-((np.abs(x) - .043) / .036) ** 2) * np.exp(-(d / np.where(d > 0, .046, .033)) ** 2)
+b_.v[:, 1] -= gogus(b_.v[:, 0], b_.v[:, 2]) * smooth(-(b_.v[:, 1] - .006), .02, .06)
 body('yaka', 'orgu', [[1.312, 0.0465, 0.0450, 0.0470, .010, 2], [1.335, 0.0445, 0.0430, 0.0450, .010, 2], [1.341, 0.0435, 0.0420, 0.0440, .010, 2], [1.334, 0.0415, 0.0400, 0.0420, .010, 2]], n=10, seg=48, bones=['neck', 'chest'])
 body('yakaserit', 'kirmizi', [[1.317, 0.0472, 0.0457, 0.0477, .010, 2], [1.3225, 0.0472, 0.0457, 0.0477, .010, 2]], n=3, seg=48, bones=['neck', 'chest'])
 # iç giysi: yarım fermuar; örgü tizemi.js gölgelendiricisinde yüzeye işlenir
-def icy(x, z, off): r = spline(TORSO, [z], TT)[0]; w, f_, e = r[1] + .0045 + off, r[2] + .0045 + off, r[5]; return r[4] - f_ * (1 - min(.98, abs(x) / w) ** e) ** (1 / e)
+def icy(x, z, off): r = spline(TORSO, [z], TT)[0]; w, f_, e = r[1] + .0045 + off, r[2] + .0045 + off, r[5]; return r[4] - f_ * (1 - min(.98, abs(x) / w) ** e) ** (1 / e) - float(gogus(x, z))
 def dizi(name, mat, K, bones, **k):  # küçük küplerden sıra. K: (merkez, eksenler, yarı boylar)
     vs = [np.asarray(c) + np.array([[x, y, z] for z in (-1, 1) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]) * h @ np.asarray(R) for c, R, h in K]
     return Part(name, mat, np.concatenate(vs), [tuple(8 * i + a for a in f) for i in range(len(K)) for f in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))], None, bones, flat=True, **k)
